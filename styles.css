@@ -1,0 +1,136 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #fff;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.title {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    letter-spacing: 8px;
+    color: #667eea;
+    text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+}
+
+.scoreboard {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    gap: 60px;
+}
+
+.score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.label {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.value {
+    font-size: 56px;
+    font-weight: bold;
+    color: #fff;
+    min-width: 100px;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    font-family: 'Courier New', monospace;
+}
+
+canvas {
+    display: block;
+    background: #000;
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    margin: 0 auto;
+    cursor: none;
+    box-shadow: 0 0 30px rgba(102, 126, 234, 0.6), inset 0 0 30px rgba(102, 126, 234, 0.1);
+}
+
+.instructions {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #ddd;
+    line-height: 2;
+}
+
+.instructions p {
+    margin: 10px 0;
+}
+
+.instructions strong {
+    color: #667eea;
+    font-weight: 600;
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    .title {
+        font-size: 36px;
+        letter-spacing: 4px;
+    }
+
+    canvas {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
+
+    .value {
+        font-size: 40px;
+    }
+
+    .scoreboard {
+        gap: 30px;
+        margin-bottom: 20px;
+    }
+
+    .instructions {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(102, 126, 234, 0.6), inset 0 0 30px rgba(102, 126, 234, 0.1);
+    }
+    50% {
+        box-shadow: 0 0 50px rgba(102, 126, 234, 0.8), inset 0 0 30px rgba(102, 126, 234, 0.2);
+    }
+}
+
+canvas:hover {
+    animation: pulse 2s infinite;
+}
